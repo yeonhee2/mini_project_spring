@@ -1,0 +1,63 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Spring Boot secrets ###
+src/main/resources/application-local.properties
+
+### MacOS ###
+.DS_Store
+
+### Log files ###
+*.log
+logs/
+
+### Backup files ###
+*.bak
+*.tmp
+
+### OS 특정 설정 (자동 생성 폴더) ###
+.metadata/
+RemoteSystemsTempFiles/
+
+### Database (로컬 테스트용 DB가 있는 경우) ###
+*.db
+*.sqlite
+
+### Local Environment Secrets ###
+.env
+.env.local
