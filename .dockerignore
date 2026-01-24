@@ -1,0 +1,11 @@
+.git
+.gitignore
+.gradle
+build
+bin
+out
+target
+*.iml
+.idea
+.vscode
+.DS_Store
