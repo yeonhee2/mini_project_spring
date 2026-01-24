@@ -11,8 +11,10 @@ import com.example.mini_project_spring.domain.Member;
 public interface MemberRepository extends JpaRepository<Member, Long> {
 	
 	// 여러 아티스트용
-	List<Member> findByArtist_ArtistIdInOrderByMemberIdAsc(List<Long> artistIds);
+	List<Member> findByArtist_ArtistIdInOrderByMemberPkAsc(List<Long> artistIds);
 	
 	// 단일 아티스트용
-    List<Member> findByArtist_ArtistIdOrderByMemberIdAsc(Long artistId);
+    List<Member> findByArtist_ArtistIdOrderByMemberPkAsc(Long artistId);
+    
+    List<Member> findAllByOrderByMemberPkAsc();
 }

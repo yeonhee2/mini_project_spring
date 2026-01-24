@@ -1,5 +1,7 @@
 package com.example.mini_project_spring.dto;
 
+import com.example.mini_project_spring.domain.Image;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,4 +18,15 @@ public class ImageDto {
     private String imageType;
     private String publicUrl;
     private Boolean isPrimary;
+    
+    public static ImageDto from(Image i) {
+        return new ImageDto(
+            i.getImageId(),
+            i.getTargetType(),
+            i.getTargetId(),
+            i.getImageType(),
+            i.getPublicUrl(),
+            i.getIsPrimary()
+        );
+    }
 }

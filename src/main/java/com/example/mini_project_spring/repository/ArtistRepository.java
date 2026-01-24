@@ -14,5 +14,8 @@ public interface ArtistRepository extends JpaRepository<Artist, Long> {
 	List<Artist> findAllByOrderByDebutDateAsc();
 	
 	Optional<Artist> findByGroupName(String groupName);
+	
+	// (추천) 대소문자 무시 검색도 추가해두면 안전
+    Optional<Artist> findByGroupNameIgnoreCase(String groupName);
 
 }

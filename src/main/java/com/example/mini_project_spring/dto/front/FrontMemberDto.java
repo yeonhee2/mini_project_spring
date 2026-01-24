@@ -26,10 +26,14 @@ public class FrontMemberDto {
     private String x;
     private String x2;
     
+    private String profileUrl; 
+    
     public FrontMemberDto(Member m) {
-        this.id = m.getMemberId(); // or memberPk
+        this.id = m.getMemberPk(); // ✅ 반드시 member_pk
         this.name = m.getName();
         this.birthday = m.getBirthday() != null ? m.getBirthday().toString() : null;
+        this.type = m.getEventType();
+
         this.color = m.getMemberColor();
         this.fontcolor = m.getMemberFontColor();
 
@@ -37,5 +41,14 @@ public class FrontMemberDto {
         this.youtube = m.getYoutubeUrl();
         this.x = m.getXUrl();
         this.x2 = m.getX2Url();
+    }
+
+    /**
+     * ⭐ 이미지 포함 생성자 (권장)
+     */
+    public static FrontMemberDto from(Member m, String profileUrl) {
+        FrontMemberDto dto = new FrontMemberDto(m);
+        dto.setProfileUrl(profileUrl);
+        return dto;
     }
 }

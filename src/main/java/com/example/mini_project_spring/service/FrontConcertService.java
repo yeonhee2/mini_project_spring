@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.mini_project_spring.domain.Artist;
 import com.example.mini_project_spring.domain.Concert;
@@ -16,39 +17,44 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class FrontConcertService {
 	
 	private final ArtistRepository artistRepository;
 	private final ConcertRepository concertRepository;
 	
-	// 전체 목록용
+	@Transactional(readOnly = true)
 	public List<FrontConcertDto> getFrontConcerts() {
-		List<Artist> artists = artistRepository.findAllByOrderByDebutDateAsc();
-		if (artists.isEmpty()) return List.of();
-		
-		List<Long> artistIds = artists.stream().map(Artist::getArtistId).toList();
-		
-		Map<Long, List<Concert>> concertMap = 
-			concertRepository.findByArtist_ArtistIdInOrderByConcertDateAsc(artistIds).stream()
-				.collect(Collectors.groupingBy(c -> c.getArtist().getArtistId()));
-		
-		return artists.stream()
-				.map(a -> new FrontConcertDto(
-						a,
-						concertMap.getOrDefault(a.getArtistId(), List.of())
-				))
-				.toList();
+
+	  List<Artist> artists = artistRepository.findAllByOrderByDebutDateAsc();
+	  List<Concert> concerts = concertRepository.findAllWithArtistOrUnitOrderByConcertDateAsc();
+
+	  // ✅ 콘서트를 "표시용 그룹명"으로 묶기 (아티스트 or 유닛의 부모아티스트)
+	  Map<String, List<Concert>> map = concerts.stream()
+			    .collect(Collectors.groupingBy(c -> {
+			      if (c.getArtist() != null) return c.getArtist().getGroupName();
+
+			      // ✅ 유닛이면 unit.artist 가 부모 그룹
+			      if (c.getUnit() != null && c.getUnit().getArtist() != null)
+			        return c.getUnit().getArtist().getGroupName();
+
+			      return "UNKNOWN";
+	}));
+
+	  return artists.stream()
+	      .map(a -> new FrontConcertDto(a, map.getOrDefault(a.getGroupName(), List.of())))
+	      .toList();
 	}
-	
-	// 단건(group별) 조회용 
-	public FrontConcertDto getFrontConcert(String group) {
-		Artist artist = artistRepository.findByGroupName(group)
-				.orElseThrow(() -> new IllegalArgumentException("존재하지 않는 그룹입니다."));
-		
-		List<Concert> concerts = 
-				concertRepository.findByArtist_ArtistIdOrderByConcertDateAsc(artist.getArtistId());
-		
-		return new FrontConcertDto(artist, concerts);
+
+	@Transactional(readOnly = true)
+	public FrontConcertDto getFrontConcert(String groupName) {
+
+	  Artist a = artistRepository.findByGroupName(groupName)
+	      .orElseThrow(() -> new IllegalArgumentException("group not found: " + groupName));
+
+	  List<Concert> concerts = concertRepository.findByGroupNameIncludeUnit(groupName);
+
+	  return new FrontConcertDto(a, concerts);
 	}
 
 }

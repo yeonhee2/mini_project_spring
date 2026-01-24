@@ -1,6 +1,7 @@
 package com.example.mini_project_spring.dto.front;
 
 import java.util.List;
+import java.util.Map;
 
 import com.example.mini_project_spring.domain.Artist;
 import com.example.mini_project_spring.domain.Member;
@@ -33,6 +34,9 @@ public class FrontArtistDto {
     private String tiktok;
 
     private String src;       // embed_src
+    private String logoUrl;
+    private String coverUrl;
+    private String profileUrl;
 
     private List<FrontMemberDto> member; // 멤버 배열
     
@@ -46,7 +50,8 @@ public class FrontArtistDto {
 
         this.fanclubname = a.getFanclubName();
         this.fanclubdate = a.getFanclubDate() != null ? a.getFanclubDate().toString() : null;
-
+        this.type = a.getEventType();
+        
         this.youtube = a.getYoutubeUrl();
         this.x = a.getXUrl();
         this.instagram = a.getInstagramUrl();
@@ -60,5 +65,29 @@ public class FrontArtistDto {
                 .map(FrontMemberDto::new)
                 .toList();
     }
+    
+    public static FrontArtistDto from(
+    	    Artist a,
+    	    List<Member> members,
+    	    String logoUrl,
+    	    String coverUrl,
+    	    String profileUrl,
+    	    Map<Long, String> memberProfileMap
+    	) {
+    	    FrontArtistDto dto = new FrontArtistDto(a, members);
+
+    	    dto.setLogoUrl(logoUrl);
+    	    dto.setCoverUrl(coverUrl);
+    	    dto.setProfileUrl(profileUrl);
+
+    	    // ⭐ 멤버 프로필 이미지까지 붙여서 내려주기
+    	    dto.setMember(
+    	        members.stream()
+    	            .map(m -> FrontMemberDto.from(m, memberProfileMap.get(m.getMemberPk())))
+    	            .toList()
+    	    );
+
+    	    return dto;
+    	}
     
 }
