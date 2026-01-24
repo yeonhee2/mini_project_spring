@@ -16,7 +16,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table(name="artists")
-public class Artist extends BaseTimeEntity {
+public class Artist {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

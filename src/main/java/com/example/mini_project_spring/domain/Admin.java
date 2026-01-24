@@ -18,7 +18,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table(name="admins")
-public class Admin {
+public class Admin extends BaseTimeEntity {
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,4 +36,7 @@ public class Admin {
 
     @Column(name="is_active")
     private boolean isActive;
+    
+    @Column(name="must_change_password")
+    private boolean mustChangePassword;
 }

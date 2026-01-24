@@ -21,7 +21,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table(name="units")
-public class Unit extends BaseTimeEntity {
+public class Unit {
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
